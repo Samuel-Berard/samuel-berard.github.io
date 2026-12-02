@@ -1,0 +1,17 @@
+// Thème clair / nuit
+const root = document.documentElement;
+const toggle = document.getElementById('themeToggle');
+
+function currentTheme() {
+  if (root.dataset.theme) return root.dataset.theme;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+toggle.addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
+
+// Année du footer
+document.getElementById('year').textContent = new Date().getFullYear();
